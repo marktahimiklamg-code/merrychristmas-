@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Merry Christmas!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #315d8a;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 25px;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        h1 {
+            color: #f5df91;
+            font-size: 32px;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        button {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        #yes {
+            background: #f0d477;
+            color: #315d48;
+            transition: transform 0.2s;
+        }
+
+        #no {
+            background: #eeeeee;
+            color: #315d48;
+        }
+
+        .gift {
+            font-size: 110px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        #second h1 {
+            font-size: 36px;
+        }
+
+        #second p {
+            font-size: 20px;
+        }
+
+        .falling {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .snow {
+            position: fixed;
+            top: -40px;
+            color: white;
+            pointer-events: none;
+            z-index: 3;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-40px) translateX(0);
+            }
+
+            100% {
+                transform: translateY(110vh) translateX(35px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page active" id="first">
+        <h1> Namamasko po 😹</h1>
+        <p>any amount lang po😿</p>
+
+        <div>
+            <button id="no" onclick="growYes()">No</button>
+            <button id="yes" onclick="openGift()">Yes</button>
+        </div>
+    </div>
+
+    <div class="page" id="second">
+        <h1>thank youu</h1>
+        <p>dahil diyan, may surpresa ka</p>
+
+        <div class="gift" onclick="showMessage()">🎁</div>
+        <p>tap the gift to open it</p>
+    </div>
+
+    <div class="page" id="third">
+        <h1>ito gift mo lods</h1>
+        <p>
+            merry christmas ja. ito 50 pesos para sa ‘yo, kung hindi ka tatanggap ng 50 pesos, pwede namang sarili ko alang bigay ko HAHAHAHAHAHAHAA
+        </p>
+        <p>pamasko ko lods?</p>
+    </div>
+
+    <script>
+        let size = 1;
+
+        function growYes() {
+            size += 0.2;
+
+            document.getElementById("yes").style.transform =
+                "scale(" + size + ")";
+        }
+
+        function openGift() {
+            document.getElementById("first").classList.remove("active");
+            document.getElementById("second").classList.add("active");
+        }
+
+        function showMessage() {
+            document.getElementById("second").classList.remove("active");
+            document.getElementById("third").classList.add("active");
+        }
+
+        // falling roses and christmas trees
+        let decorations = ["🌹", "🎄", "🌹", "🎄"];
+
+        for (let i = 0; i < 14; i++) {
+            let item = document.createElement("div");
+
+            item.className = "falling";
+            item.innerHTML = decorations[
+                Math.floor(Math.random() * decorations.length)
+            ];
+
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.fontSize = (22 + Math.random() * 12) + "px";
+            item.style.animationDuration = (7 + Math.random() * 5) + "s";
+            item.style.animationDelay = Math.random() * -10 + "s";
+
+            document.body.appendChild(item);
+        }
+
+        // falling snowflakes
+        for (let i = 0; i < 35; i++) {
+            let snow = document.createElement("div");
+
+            snow.className = "snow";
+            snow.innerHTML = "❄";
+
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.fontSize = (24 + Math.random() * 14) + "px";
+            snow.style.animationDuration = (6 + Math.random() * 5) + "s";
+            snow.style.animationDelay = Math.random() * -8 + "s";
+
+            document.body.appendChild(snow);
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
